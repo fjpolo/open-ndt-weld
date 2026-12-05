@@ -18,7 +18,10 @@ Grietas/
 ├── hardware/
 │   └── mfl_gradiometer_housing.scad       # Parametric 3D-printable probe housing (OpenSCAD)
 ├── tier1-mfl-rp2040/                      # Subsystem 1: RP2040-Zero Differential MFL Gradiometer
-│   ├── platformio.ini                     # PlatformIO build configuration
+│   ├── build.sh                           # Build firmware (PlatformIO or arduino-cli)
+│   ├── flash.sh                           # Flash RP2040-Zero (BOOTSEL UF2 or USB Serial)
+│   ├── monitor.sh                         # Open 115200 baud USB Serial telemetry monitor
+│   ├── platformio.ini                     # PlatformIO build configuration (arduino-pico)
 │   ├── src/
 │   │   └── main.cpp                       # Differential Gradiometer C++ firmware (PlatformIO)
 │   └── mfl_inspector/

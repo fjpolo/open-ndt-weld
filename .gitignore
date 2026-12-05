@@ -1,6 +1,7 @@
 # PlatformIO / Arduino
 .pio/
 .vscode/
+tier1-mfl-rp2040/build/
 
 # Tang Nano 9K FPGA Build Artifacts
 tier2-et-tangnano9k/build/
@@ -10,3 +11,4 @@ tier2-et-tangnano9k/build/
 
 # macOS / OS
 .DS_Store
+
