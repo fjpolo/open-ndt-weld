@@ -112,10 +112,10 @@ RP2040-Zero Pinout Configuration:
 *Vector Reference: [nano_supermini_wiring_schematic_vector.svg](docs/images/nano_supermini_wiring_schematic_vector.svg)*
 
 ```text
-Arduino Nano V3 Supermini (ATmega328P + CH340E USB-C) Pinout:
+Supermini Nano328P (ATmega328P + CH340E USB-C, 24-Pin U-Layout):
 ├── A0         <--- SS49E Sensor 1 Signal Output (Pin 3 OUT)
 ├── A1         <--- SS49E Sensor 2 Signal Output (Pin 3 OUT)
-├── D2         <--- Calibration Pushbutton (Active LOW, internal pull-up)
+├── D3         <--- Calibration Pushbutton (Active LOW; D2 is internal RGB LEDs)
 ├── D8         <--- SFM-20B Active Buzzer Positive (+)
 ├── A4         <--- OLED I2C SDA (Hardware I2C)
 ├── A5         <--- OLED I2C SCL (Hardware I2C)

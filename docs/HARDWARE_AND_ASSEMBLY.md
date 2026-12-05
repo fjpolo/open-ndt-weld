@@ -44,7 +44,7 @@
 *High-precision vector version: [nano_supermini_wiring_schematic_vector.svg](images/nano_supermini_wiring_schematic_vector.svg)*
 
 - **MCU & USB:** `ATmega328P` (5V / 16 MHz) with `CH340E` USB-C serial bridge.
-- **Pin Mapping:** `A0` (Sensor 1), `A1` (Sensor 2), `A4` (`SDA`), `A5` (`SCL`), `D2` (Calibration button), `D8` (SFM-20B Buzzer `+`), `5V` (Sensor & OLED `VCC`), `GND` (Common Ground).
+- **Pin Mapping (24-Pin U-Layout):** `A0` (Sensor 1), `A1` (Sensor 2), `A4` (`SDA`), `A5` (`SCL`), `D3` (Calibration button; `D2` is wired to the 3 internal RGB LEDs), `D8` (SFM-20B Buzzer `+`), `5V` (Sensor & OLED `VCC`), `GND` (Common Ground).
 - **10-Bit ADC Scaling:** The ATmega328P ADC is 10-bit (`0–1023`) at $5\text{ V}$, so `threshold` is set to `10` in [tier1-mfl-nano/src/main.cpp](../tier1-mfl-nano/src/main.cpp) (equivalent to `40` on the 12-bit $3.3\text{ V}$ RP2040-Zero).
 - **Bootloader Note:** `flash.sh` defaults to the 57600-baud old bootloader (`nanoatmega328old`) used by the Supermini CH340E board. Pass `./flash.sh --new-bootloader` if using a board with the 115200-baud OptiBoot bootloader.
 

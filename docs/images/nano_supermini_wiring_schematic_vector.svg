@@ -1,212 +1,203 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="100%" height="100%" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="100%" height="100%" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
   <!-- Background -->
-  <rect width="1100" height="760" rx="12" fill="#0f172a"/>
-  <rect x="16" y="16" width="1068" height="728" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <rect width="1100" height="720" rx="12" fill="#0f172a"/>
+  <rect x="16" y="16" width="1068" height="688" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2"/>
 
   <!-- Title -->
-  <text x="550" y="48" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700">Wiring Schematic — Arduino Nano V3 ATmega328P Supermini</text>
-  <text x="550" y="72" text-anchor="middle" fill="#94a3b8" font-size="14">Top Component View (15 Left + 15 Right, USB-C at Top) — 5V Logic, 10-Bit ADC, I2C (A4/A5)</text>
+  <text x="550" y="48" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700">Exact Wiring Schematic — Supermini Nano328P (AliExpress #1005009115941812)</text>
+  <text x="550" y="72" text-anchor="middle" fill="#94a3b8" font-size="14">True 24-Pin U-Layout (9 Left + 6 Bottom + 9 Right, USB-C at Top) — ATmega328P + CH340E</text>
 
-  <!-- ==================== CENTER: EXACT ARDUINO NANO V3 (30-PIN TOP VIEW) ==================== -->
-  <g transform="translate(390, 120)">
-    <!-- PCB Body -->
-    <rect x="0" y="0" width="320" height="510" rx="14" fill="#1e3a8a" stroke="#60a5fa" stroke-width="3"/>
+  <!-- ==================== CENTER: EXACT 24-PIN SUPERMINI NANO328P ==================== -->
+  <g transform="translate(390, 125)">
+    <!-- PCB Body (Black Supermini PCB) -->
+    <rect x="0" y="0" width="320" height="450" rx="14" fill="#111827" stroke="#60a5fa" stroke-width="3"/>
 
     <!-- USB-C Connector at Top -->
     <rect x="105" y="-18" width="110" height="36" rx="6" fill="#cbd5e1" stroke="#f8fafc" stroke-width="2"/>
     <text x="160" y="5" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">USB-C (CH340E)</text>
 
     <!-- Board Header Label -->
-    <text x="160" y="44" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="700">Nano V3 Supermini</text>
-    <text x="160" y="63" text-anchor="middle" fill="#bfdbfe" font-size="12">ATmega328P (5V / 16 MHz)</text>
+    <text x="160" y="38" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">Supermini Nano328P</text>
+    <text x="160" y="56" text-anchor="middle" fill="#93c5fd" font-size="11">5V / 16 MHz</text>
 
-    <!-- ATmega328P MCU Chip -->
-    <rect x="105" y="185" width="110" height="110" rx="6" fill="#0f172a" stroke="#475569" stroke-width="2"/>
-    <text x="160" y="235" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">ATmega328P</text>
-    <text x="160" y="255" text-anchor="middle" fill="#94a3b8" font-size="11">10-Bit ADC (0–1023)</text>
+    <!-- RST Button (centered so it never touches A5) -->
+    <rect x="134" y="76" width="52" height="32" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="160" cy="92" r="7" fill="#0f172a"/>
+    <text x="160" y="121" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">RST</text>
 
-    <!-- RESET Button near bottom -->
-    <rect x="125" y="340" width="70" height="28" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-    <circle cx="160" cy="354" r="7" fill="#0f172a"/>
-    <text x="160" y="383" text-anchor="middle" fill="#bfdbfe" font-size="11" font-weight="700">RESET</text>
+    <!-- ATmega328P MCU Chip (centered & narrower) -->
+    <rect x="115" y="175" width="90" height="90" rx="6" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <text x="160" y="216" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">ATmega328P</text>
+    <text x="160" y="236" text-anchor="middle" fill="#94a3b8" font-size="10">10-Bit ADC</text>
 
-    <!-- ==================== LEFT SIDE: 15 PINS (D12..D2, GND, RST, RX0, TX1) ==================== -->
-    <!-- L1: D12 -->
-    <rect x="-8" y="38" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="18" y="52" fill="#94a3b8" font-size="12">D12</text>
-    <!-- L2: D11 -->
-    <rect x="-8" y="69" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="18" y="83" fill="#94a3b8" font-size="12">D11</text>
-    <!-- L3: D10 -->
-    <rect x="-8" y="100" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="18" y="114" fill="#94a3b8" font-size="12">D10</text>
-    <!-- L4: D9 -->
-    <rect x="-8" y="131" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="18" y="145" fill="#94a3b8" font-size="12">D9</text>
-    <!-- L5: D8 (Buzzer +) -->
-    <rect x="-8" y="162" width="18" height="18" rx="3" fill="#f472b6" stroke="#f8fafc" stroke-width="1.5"/>
-    <text x="18" y="176" fill="#f9a8d4" font-size="12.5" font-weight="700">D8 (Buzzer +)</text>
-    <!-- L6: D7 -->
-    <rect x="-8" y="193" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="18" y="207" fill="#94a3b8" font-size="12">D7</text>
-    <!-- L7: D6 -->
-    <rect x="-8" y="224" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="18" y="238" fill="#94a3b8" font-size="12">D6</text>
-    <!-- L8: D5 -->
-    <rect x="-8" y="255" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="18" y="269" fill="#94a3b8" font-size="12">D5</text>
-    <!-- L9: D4 -->
-    <rect x="-8" y="286" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="18" y="300" fill="#94a3b8" font-size="12">D4</text>
-    <!-- L10: D3 -->
-    <rect x="-8" y="317" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="18" y="331" fill="#94a3b8" font-size="12">D3</text>
-    <!-- L11: D2 (Calibrate) -->
-    <rect x="-8" y="348" width="18" height="18" rx="3" fill="#eab308" stroke="#f8fafc" stroke-width="1.5"/>
-    <text x="18" y="362" fill="#fde047" font-size="12.5" font-weight="700">D2 (Calibrate)</text>
-    <!-- L12: GND -->
-    <rect x="-8" y="379" width="18" height="18" rx="3" fill="#64748b" stroke="#f8fafc" stroke-width="1.5"/>
-    <text x="18" y="393" fill="#ffffff" font-size="12.5" font-weight="700">GND</text>
-    <!-- L13: RST -->
-    <rect x="-8" y="410" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="18" y="424" fill="#94a3b8" font-size="12">RST</text>
-    <!-- L14: RX0 -->
-    <rect x="-8" y="441" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="18" y="455" fill="#94a3b8" font-size="12">RX0</text>
-    <!-- L15: TX1 -->
-    <rect x="-8" y="472" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="18" y="486" fill="#94a3b8" font-size="12">TX1</text>
+    <!-- Internal RGB LEDs (D2) -->
+    <rect x="65" y="330" width="150" height="34" rx="6" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+    <circle cx="95" cy="347" r="6" fill="#22c55e"/>
+    <circle cx="120" cy="347" r="6" fill="#3b82f6"/>
+    <circle cx="145" cy="347" r="6" fill="#ef4444"/>
+    <text x="182" y="351" text-anchor="middle" fill="#d8b4fe" font-size="10.5" font-weight="700">LEDs (D2)</text>
 
-    <!-- ==================== RIGHT SIDE: 15 PINS (D13, 3V3, REF, A0..A7, 5V, RST, GND, VIN) ==================== -->
-    <!-- R1: D13 -->
-    <rect x="310" y="38" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="302" y="52" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="600">D13 (LED)</text>
-    <!-- R2: 3V3 -->
-    <rect x="310" y="69" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="302" y="83" text-anchor="end" fill="#94a3b8" font-size="12">3V3</text>
-    <!-- R3: REF -->
-    <rect x="310" y="100" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="302" y="114" text-anchor="end" fill="#94a3b8" font-size="12">REF</text>
-    <!-- R4: A0 (Sensor 1) -->
-    <rect x="310" y="131" width="18" height="18" rx="3" fill="#facc15" stroke="#f8fafc" stroke-width="1.5"/>
-    <text x="302" y="145" text-anchor="end" fill="#fde047" font-size="12.5" font-weight="700">A0 (Sensor 1)</text>
-    <!-- R5: A1 (Sensor 2) -->
-    <rect x="310" y="162" width="18" height="18" rx="3" fill="#fb923c" stroke="#f8fafc" stroke-width="1.5"/>
-    <text x="302" y="176" text-anchor="end" fill="#fdba74" font-size="12.5" font-weight="700">A1 (Sensor 2)</text>
-    <!-- R6: A2 -->
-    <rect x="310" y="193" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="302" y="207" text-anchor="end" fill="#94a3b8" font-size="12">A2</text>
-    <!-- R7: A3 -->
-    <rect x="310" y="224" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="302" y="238" text-anchor="end" fill="#94a3b8" font-size="12">A3</text>
-    <!-- R8: A4 (SDA) -->
-    <rect x="310" y="255" width="18" height="18" rx="3" fill="#4ade80" stroke="#f8fafc" stroke-width="1.5"/>
-    <text x="302" y="269" text-anchor="end" fill="#86efac" font-size="12.5" font-weight="700">A4 (SDA)</text>
-    <!-- R9: A5 (SCL) -->
-    <rect x="310" y="286" width="18" height="18" rx="3" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5"/>
-    <text x="302" y="300" text-anchor="end" fill="#7dd3fc" font-size="12.5" font-weight="700">A5 (SCL)</text>
-    <!-- R10: A6 -->
-    <rect x="310" y="317" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="302" y="331" text-anchor="end" fill="#94a3b8" font-size="12">A6</text>
-    <!-- R11: A7 -->
-    <rect x="310" y="348" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="302" y="362" text-anchor="end" fill="#94a3b8" font-size="12">A7</text>
-    <!-- R12: 5V -->
-    <rect x="310" y="379" width="18" height="18" rx="3" fill="#ef4444" stroke="#f8fafc" stroke-width="1.5"/>
-    <text x="302" y="393" text-anchor="end" fill="#fca5a5" font-size="12.5" font-weight="700">5V OUT</text>
-    <!-- R13: RST -->
-    <rect x="310" y="410" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="302" y="424" text-anchor="end" fill="#94a3b8" font-size="12">RST</text>
-    <!-- R14: GND -->
-    <rect x="310" y="441" width="18" height="18" rx="3" fill="#64748b" stroke="#f8fafc" stroke-width="1.5"/>
-    <text x="302" y="455" text-anchor="end" fill="#ffffff" font-size="12.5" font-weight="700">GND</text>
-    <!-- R15: VIN -->
-    <rect x="310" y="472" width="18" height="18" rx="3" fill="#eab308"/>
-    <text x="302" y="486" text-anchor="end" fill="#94a3b8" font-size="12">VIN</text>
+    <!-- ==================== LEFT SIDE: 9 PINS (D3..D10, 5V) ==================== -->
+    <!-- L1: D3 (Calibrate) -->
+    <rect x="-8" y="45" width="18" height="20" rx="3" fill="#eab308" stroke="#f8fafc" stroke-width="1.5"/>
+    <text x="18" y="60" fill="#fde047" font-size="13" font-weight="700">D3 (Calibrate)</text>
+    <!-- L2: D4 -->
+    <rect x="-8" y="85" width="18" height="20" rx="3" fill="#eab308"/>
+    <text x="18" y="100" fill="#94a3b8" font-size="13">D4</text>
+    <!-- L3: D5 -->
+    <rect x="-8" y="125" width="18" height="20" rx="3" fill="#eab308"/>
+    <text x="18" y="140" fill="#94a3b8" font-size="13">D5</text>
+    <!-- L4: D6 -->
+    <rect x="-8" y="165" width="18" height="20" rx="3" fill="#eab308"/>
+    <text x="18" y="180" fill="#94a3b8" font-size="13">D6</text>
+    <!-- L5: D7 -->
+    <rect x="-8" y="205" width="18" height="20" rx="3" fill="#eab308"/>
+    <text x="18" y="220" fill="#94a3b8" font-size="13">D7</text>
+    <!-- L6: D8 (Buzzer +) -->
+    <rect x="-8" y="245" width="18" height="20" rx="3" fill="#f472b6" stroke="#f8fafc" stroke-width="1.5"/>
+    <text x="18" y="260" fill="#f9a8d4" font-size="13" font-weight="700">D8 (Buzzer +)</text>
+    <!-- L7: D9 -->
+    <rect x="-8" y="285" width="18" height="20" rx="3" fill="#eab308"/>
+    <text x="18" y="300" fill="#94a3b8" font-size="13">D9</text>
+    <!-- L8: D10 -->
+    <rect x="-8" y="325" width="18" height="20" rx="3" fill="#eab308"/>
+    <text x="18" y="340" fill="#94a3b8" font-size="13">D10</text>
+    <!-- L9: 5V -->
+    <rect x="-8" y="365" width="18" height="20" rx="3" fill="#ef4444" stroke="#f8fafc" stroke-width="1.5"/>
+    <text x="18" y="380" fill="#fca5a5" font-size="13" font-weight="700">5V</text>
+
+    <!-- ==================== BOTTOM EDGE: 6 PINS (D11, D12, GND, D13, RX, TX) ==================== -->
+    <rect x="42" y="438" width="20" height="18" rx="3" fill="#eab308"/>
+    <text x="52" y="430" text-anchor="middle" fill="#94a3b8" font-size="11">D11</text>
+
+    <rect x="86" y="438" width="20" height="18" rx="3" fill="#eab308"/>
+    <text x="96" y="430" text-anchor="middle" fill="#94a3b8" font-size="11">D12</text>
+
+    <rect x="130" y="438" width="20" height="18" rx="3" fill="#64748b" stroke="#f8fafc" stroke-width="1.5"/>
+    <text x="140" y="430" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">GND</text>
+
+    <rect x="174" y="438" width="20" height="18" rx="3" fill="#eab308"/>
+    <text x="184" y="430" text-anchor="middle" fill="#94a3b8" font-size="11">D13</text>
+
+    <rect x="218" y="438" width="20" height="18" rx="3" fill="#eab308"/>
+    <text x="228" y="430" text-anchor="middle" fill="#94a3b8" font-size="11">RX</text>
+
+    <rect x="262" y="438" width="20" height="18" rx="3" fill="#eab308"/>
+    <text x="272" y="430" text-anchor="middle" fill="#94a3b8" font-size="11">TX</text>
+
+    <!-- ==================== RIGHT SIDE: 9 PINS (RST, A5..A0, VIN, GND) ==================== -->
+    <!-- R1: RST -->
+    <rect x="310" y="45" width="18" height="20" rx="3" fill="#eab308"/>
+    <text x="302" y="60" text-anchor="end" fill="#94a3b8" font-size="13">RST</text>
+    <!-- R2: A5 (SCL) -->
+    <rect x="310" y="85" width="18" height="20" rx="3" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5"/>
+    <text x="302" y="100" text-anchor="end" fill="#7dd3fc" font-size="13" font-weight="700">A5 (SCL)</text>
+    <!-- R3: A4 (SDA) -->
+    <rect x="310" y="125" width="18" height="20" rx="3" fill="#4ade80" stroke="#f8fafc" stroke-width="1.5"/>
+    <text x="302" y="140" text-anchor="end" fill="#86efac" font-size="13" font-weight="700">A4 (SDA)</text>
+    <!-- R4: A3 -->
+    <rect x="310" y="165" width="18" height="20" rx="3" fill="#eab308"/>
+    <text x="302" y="180" text-anchor="end" fill="#94a3b8" font-size="13">A3</text>
+    <!-- R5: A2 -->
+    <rect x="310" y="205" width="18" height="20" rx="3" fill="#eab308"/>
+    <text x="302" y="220" text-anchor="end" fill="#94a3b8" font-size="13">A2</text>
+    <!-- R6: A1 (Sensor 2) -->
+    <rect x="310" y="245" width="18" height="20" rx="3" fill="#fb923c" stroke="#f8fafc" stroke-width="1.5"/>
+    <text x="302" y="260" text-anchor="end" fill="#fdba74" font-size="13" font-weight="700">A1 (Sensor 2)</text>
+    <!-- R7: A0 (Sensor 1) -->
+    <rect x="310" y="285" width="18" height="20" rx="3" fill="#facc15" stroke="#f8fafc" stroke-width="1.5"/>
+    <text x="302" y="300" text-anchor="end" fill="#fde047" font-size="13" font-weight="700">A0 (Sensor 1)</text>
+    <!-- R8: VIN -->
+    <rect x="310" y="325" width="18" height="20" rx="3" fill="#eab308"/>
+    <text x="302" y="340" text-anchor="end" fill="#94a3b8" font-size="13">VIN</text>
+    <!-- R9: GND -->
+    <rect x="310" y="365" width="18" height="20" rx="3" fill="#64748b" stroke="#f8fafc" stroke-width="1.5"/>
+    <text x="302" y="380" text-anchor="end" fill="#ffffff" font-size="13" font-weight="700">GND</text>
   </g>
 
-  <!-- ==================== LEFT PERIPHERALS: BUZZER & CALIBRATE BUTTON ==================== -->
-  <!-- SFM-20B Active Buzzer -->
-  <g transform="translate(45, 225)">
+  <!-- ==================== LEFT PERIPHERALS: BUTTON & BUZZER ==================== -->
+  <!-- Calibrate Button (D3 -> GND) -->
+  <g transform="translate(45, 145)">
+    <rect x="0" y="0" width="235" height="80" rx="8" fill="#0f172a" stroke="#eab308" stroke-width="2"/>
+    <text x="117" y="24" text-anchor="middle" fill="#fde047" font-size="14" font-weight="700">Calibrate Button (Optional)</text>
+    <text x="215" y="48" text-anchor="end" fill="#fde047" font-size="12.5" font-weight="700">Pin A → D3 (1st pin left)</text>
+    <text x="215" y="68" text-anchor="end" fill="#cbd5e1" font-size="12.5" font-weight="700">Pin B → GND (3rd bottom)</text>
+  </g>
+
+  <!-- SFM-20B Active Buzzer (D8 -> GND) -->
+  <g transform="translate(45, 320)">
     <rect x="0" y="0" width="235" height="115" rx="10" fill="#0f172a" stroke="#f472b6" stroke-width="2.5"/>
     <circle cx="42" cy="36" r="22" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
     <circle cx="42" cy="36" r="7" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
     <text x="76" y="30" fill="#f472b6" font-size="15" font-weight="700">SFM-20B Buzzer</text>
     <text x="76" y="48" fill="#94a3b8" font-size="11">95 dB Active (3–24V DC)</text>
-    <text x="215" y="80" text-anchor="end" fill="#f472b6" font-size="13" font-weight="700">(+) Red → D8 (5th pin left)</text>
-    <text x="215" y="102" text-anchor="end" fill="#cbd5e1" font-size="13" font-weight="700">(-) Black → GND (12th pin left)</text>
+    <text x="215" y="80" text-anchor="end" fill="#f472b6" font-size="13" font-weight="700">(+) Red → D8 (6th pin left)</text>
+    <text x="215" y="102" text-anchor="end" fill="#cbd5e1" font-size="13" font-weight="700">(-) Black → GND (3rd bottom)</text>
   </g>
 
-  <!-- Calibration Button -->
-  <g transform="translate(45, 425)">
-    <rect x="0" y="0" width="235" height="80" rx="8" fill="#0f172a" stroke="#eab308" stroke-width="2"/>
-    <text x="117" y="24" text-anchor="middle" fill="#fde047" font-size="14" font-weight="700">Calibrate Button (Optional)</text>
-    <text x="215" y="48" text-anchor="end" fill="#fde047" font-size="12.5" font-weight="700">Pin A → D2 (11th pin left)</text>
-    <text x="215" y="68" text-anchor="end" fill="#cbd5e1" font-size="12.5" font-weight="700">Pin B → GND (12th pin left)</text>
-  </g>
-
-  <!-- ==================== RIGHT PERIPHERALS: DUAL S49E & OLED ==================== -->
-  <!-- S49E Sensor 1 (A0) -->
-  <g transform="translate(820, 130)">
-    <rect x="0" y="0" width="235" height="130" rx="10" fill="#0f172a" stroke="#facc15" stroke-width="2.5"/>
-    <text x="117" y="26" text-anchor="middle" fill="#facc15" font-size="15" font-weight="700">S49E Hall Sensor #1</text>
-    <text x="20" y="58" fill="#f87171" font-size="13" font-weight="700">Pin 1 (Left): VCC (5V)</text>
-    <text x="20" y="83" fill="#cbd5e1" font-size="13" font-weight="700">Pin 2 (Center): GND</text>
-    <text x="20" y="108" fill="#facc15" font-size="13" font-weight="700">Pin 3 (Right): OUT → A0</text>
+  <!-- ==================== RIGHT PERIPHERALS: OLED & DUAL S49E ==================== -->
+  <!-- 0.96" I2C OLED Display -->
+  <g transform="translate(820, 125)">
+    <rect x="0" y="0" width="235" height="160" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="117" y="26" text-anchor="middle" fill="#38bdf8" font-size="15" font-weight="700">0.96" I2C OLED (SSD1306)</text>
+    <text x="20" y="58" fill="#38bdf8" font-size="13" font-weight="700">SCL → A5 (2nd pin right)</text>
+    <text x="20" y="83" fill="#4ade80" font-size="13" font-weight="700">SDA → A4 (3rd pin right)</text>
+    <text x="20" y="108" fill="#f87171" font-size="13" font-weight="700">VCC → 5V (9th pin left)</text>
+    <text x="20" y="133" fill="#cbd5e1" font-size="13" font-weight="700">GND → GND (9th pin right)</text>
   </g>
 
   <!-- S49E Sensor 2 (A1) -->
-  <g transform="translate(820, 285)">
-    <rect x="0" y="0" width="235" height="130" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="2.5"/>
-    <text x="117" y="26" text-anchor="middle" fill="#fb923c" font-size="15" font-weight="700">S49E Hall Sensor #2</text>
-    <text x="20" y="58" fill="#f87171" font-size="13" font-weight="700">Pin 1 (Left): VCC (5V)</text>
-    <text x="20" y="83" fill="#cbd5e1" font-size="13" font-weight="700">Pin 2 (Center): GND</text>
-    <text x="20" y="108" fill="#fb923c" font-size="13" font-weight="700">Pin 3 (Right): OUT → A1</text>
+  <g transform="translate(820, 305)">
+    <rect x="0" y="0" width="235" height="125" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="2.5"/>
+    <text x="117" y="25" text-anchor="middle" fill="#fb923c" font-size="15" font-weight="700">S49E Hall Sensor #2</text>
+    <text x="20" y="55" fill="#f87171" font-size="13" font-weight="700">Pin 1 (Left): VCC (5V)</text>
+    <text x="20" y="80" fill="#cbd5e1" font-size="13" font-weight="700">Pin 2 (Center): GND</text>
+    <text x="20" y="105" fill="#fb923c" font-size="13" font-weight="700">Pin 3 (Right): OUT → A1</text>
   </g>
 
-  <!-- 0.96" I2C OLED Display -->
-  <g transform="translate(820, 440)">
-    <rect x="0" y="0" width="235" height="165" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
-    <text x="117" y="26" text-anchor="middle" fill="#38bdf8" font-size="15" font-weight="700">0.96" I2C OLED (SSD1306)</text>
-    <text x="20" y="60" fill="#4ade80" font-size="13" font-weight="700">SDA → A4 (8th pin right)</text>
-    <text x="20" y="85" fill="#38bdf8" font-size="13" font-weight="700">SCL → A5 (9th pin right)</text>
-    <text x="20" y="110" fill="#f87171" font-size="13" font-weight="700">VCC → 5V (12th pin right)</text>
-    <text x="20" y="135" fill="#cbd5e1" font-size="13" font-weight="700">GND → GND (14th pin right)</text>
+  <!-- S49E Sensor 1 (A0) -->
+  <g transform="translate(820, 450)">
+    <rect x="0" y="0" width="235" height="125" rx="10" fill="#0f172a" stroke="#facc15" stroke-width="2.5"/>
+    <text x="117" y="25" text-anchor="middle" fill="#facc15" font-size="15" font-weight="700">S49E Hall Sensor #1</text>
+    <text x="20" y="55" fill="#f87171" font-size="13" font-weight="700">Pin 1 (Left): VCC (5V)</text>
+    <text x="20" y="80" fill="#cbd5e1" font-size="13" font-weight="700">Pin 2 (Center): GND</text>
+    <text x="20" y="105" fill="#facc15" font-size="13" font-weight="700">Pin 3 (Right): OUT → A0</text>
   </g>
 
   <!-- ==================== WIRES: LEFT SIDE ==================== -->
-  <!-- Buzzer (+) -> D8 (L5: y=120+171=291) -->
-  <path d="M 280 301 L 335 301 L 335 291 L 382 291" fill="none" stroke="#f472b6" stroke-width="3.5"/>
-  <!-- Button -> D2 (L11: y=120+357=477) -->
-  <path d="M 280 469 L 335 469 L 335 477 L 382 477" fill="none" stroke="#eab308" stroke-width="3" stroke-dasharray="6,4"/>
-  <!-- GND Left (L12: y=120+388=508) -->
-  <path d="M 280 323 L 315 323 L 315 508 L 382 508" fill="none" stroke="#64748b" stroke-width="3"/>
-  <path d="M 280 489 L 315 489" fill="none" stroke="#64748b" stroke-width="3"/>
+  <!-- D3 (L1: y=125+55=180) -> Button -->
+  <path d="M 280 189 L 330 189 L 330 180 L 382 180" fill="none" stroke="#eab308" stroke-width="3" stroke-dasharray="6,4"/>
+  <!-- D8 (L6: y=125+255=380) -> Buzzer (+) -->
+  <path d="M 280 396 L 330 396 L 330 380 L 382 380" fill="none" stroke="#f472b6" stroke-width="3.5"/>
+
+  <!-- GND Bus from Bottom Pin 3 (x=390+140=530, y=581) to Button & Buzzer (-) -->
+  <path d="M 530 581 L 530 612 L 312 612 L 312 209 L 280 209" fill="none" stroke="#64748b" stroke-width="3"/>
+  <path d="M 280 418 L 312 418" fill="none" stroke="#64748b" stroke-width="3"/>
+
+  <!-- 5V Bus from L9 (x=382, y=125+375=500) under board to Right Side OLED & Sensors -->
+  <path d="M 382 500 L 348 500 L 348 628 L 798 628 L 798 229 L 820 229" fill="none" stroke="#ef4444" stroke-width="3"/>
+  <path d="M 798 356 L 820 356" fill="none" stroke="#ef4444" stroke-width="3"/>
+  <path d="M 798 501 L 820 501" fill="none" stroke="#ef4444" stroke-width="3"/>
 
   <!-- ==================== WIRES: RIGHT SIDE ==================== -->
-  <!-- Sensor 1 OUT -> A0 (R4: y=120+140=260) -->
-  <path d="M 718 260 L 755 260 L 755 234 L 820 234" fill="none" stroke="#facc15" stroke-width="3.5"/>
-  <!-- Sensor 2 OUT -> A1 (R5: y=120+171=291) -->
-  <path d="M 718 291 L 770 291 L 770 389 L 820 389" fill="none" stroke="#fb923c" stroke-width="3.5"/>
+  <!-- A5 (SCL, R2: y=125+95=220) -> OLED SCL -->
+  <path d="M 718 220 L 750 220 L 750 179 L 820 179" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+  <!-- A4 (SDA, R3: y=125+135=260) -> OLED SDA -->
+  <path d="M 718 260 L 765 260 L 765 204 L 820 204" fill="none" stroke="#4ade80" stroke-width="3.5"/>
 
-  <!-- OLED SDA -> A4 (R8: y=120+264=384) -->
-  <path d="M 718 384 L 755 384 L 755 496 L 820 496" fill="none" stroke="#4ade80" stroke-width="3.5"/>
-  <!-- OLED SCL -> A5 (R9: y=120+295=415) -->
-  <path d="M 718 415 L 740 415 L 740 521 L 820 521" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+  <!-- A1 (R6: y=125+255=380) -> Sensor 2 OUT -->
+  <path d="M 718 380 L 755 380 L 755 406 L 820 406" fill="none" stroke="#fb923c" stroke-width="3.5"/>
+  <!-- A0 (R7: y=125+295=420) -> Sensor 1 OUT -->
+  <path d="M 718 420 L 740 420 L 740 551 L 820 551" fill="none" stroke="#facc15" stroke-width="3.5"/>
 
-  <!-- 5V Bus Right (R12: y=120+388=508) -->
-  <path d="M 718 508 L 798 508 L 798 184 L 820 184" fill="none" stroke="#ef4444" stroke-width="3.5"/>
-  <path d="M 798 339 L 820 339" fill="none" stroke="#ef4444" stroke-width="3"/>
-  <path d="M 798 508 L 798 546 L 820 546" fill="none" stroke="#ef4444" stroke-width="3"/>
-
-  <!-- GND Bus Right (R14: y=120+450=570) -->
-  <path d="M 718 570 L 784 570 L 784 209 L 820 209" fill="none" stroke="#64748b" stroke-width="3"/>
-  <path d="M 784 364 L 820 364" fill="none" stroke="#64748b" stroke-width="3"/>
-  <path d="M 784 570 L 820 570" fill="none" stroke="#64748b" stroke-width="3"/>
+  <!-- GND Bus Right from R9 (y=125+375=500) to OLED & Sensors -->
+  <path d="M 718 500 L 782 500 L 782 254 L 820 254" fill="none" stroke="#64748b" stroke-width="3"/>
+  <path d="M 782 381 L 820 381" fill="none" stroke="#64748b" stroke-width="3"/>
+  <path d="M 782 500 L 782 526 L 820 526" fill="none" stroke="#64748b" stroke-width="3"/>
 
   <!-- Footer Note -->
-  <rect x="45" y="675" width="1010" height="44" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-  <text x="550" y="702" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">
-    Top View (USB-C Up): Left 15 = [D12..D2, GND, RST, RX0, TX1]  |  Right 15 = [D13, 3V3, REF, A0..A7, 5V, RST, GND, VIN]
+  <rect x="45" y="652" width="1010" height="38" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="550" y="676" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="600">
+    Supermini Pinout (USB-C Up): Left 9 = [D3..D10, 5V]  |  Bottom 6 = [D11, D12, GND, D13, RX, TX]  |  Right 9 = [RST, A5..A0, VIN, GND]
   </text>
 </svg>

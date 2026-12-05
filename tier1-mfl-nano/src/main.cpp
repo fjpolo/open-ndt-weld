@@ -9,11 +9,11 @@
 
 Adafruit_SSD1306 display(OLED_WIDTH, OLED_HEIGHT, &Wire, -1);
 
-// Pin Definitions (Arduino Nano V3 ATmega328P Supermini)
-const int pinSensor1 = A0;           // A0 -> S49E Hall Sensor 1
-const int pinSensor2 = A1;           // A1 -> S49E Hall Sensor 2
-const int pinButton  = 2;            // D2 -> Calibration Button (Active LOW)
-const int pinBuzzer  = 8;            // D8 -> SFM-20B Active Buzzer (+)
+// Pin Definitions (Arduino Nano V3 ATmega328P Supermini - 24-pin U-layout)
+const int pinSensor1 = A0;            // A0 -> S49E Hall Sensor 1
+const int pinSensor2 = A1;            // A1 -> S49E Hall Sensor 2
+const int pinButton  = 3;             // D3 -> Calibration Button (Active LOW; D2 is internal RGB LEDs)
+const int pinBuzzer  = 8;             // D8 -> SFM-20B Active Buzzer (+)
 const int pinStatusLED = LED_BUILTIN; // D13 -> On-board Status LED
 // Hardware I2C OLED: SDA -> A4, SCL -> A5
 
@@ -118,3 +118,4 @@ void calibrate() {
   digitalWrite(pinBuzzer, LOW);
   digitalWrite(pinStatusLED, LOW);
 }
+
