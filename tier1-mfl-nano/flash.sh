@@ -14,11 +14,11 @@ find_pio() {
     fi
 }
 
-USE_OLD_BOOTLOADER=false
+USE_NEW_BOOTLOADER=false
 NO_BUILD=false
 for arg in "$@"; do
     case "$arg" in
-        --old-bootloader) USE_OLD_BOOTLOADER=true ;;
+        --new-bootloader) USE_NEW_BOOTLOADER=true ;;
         --no-build)       NO_BUILD=true ;;
     esac
 done
@@ -28,9 +28,9 @@ if [[ "$NO_BUILD" == false ]]; then
 fi
 
 if PIO_BIN="$(find_pio)"; then
-    ENV_NAME="nanoatmega328new"
-    if [[ "$USE_OLD_BOOTLOADER" == true ]]; then
-        ENV_NAME="nanoatmega328old"
+    ENV_NAME="nanoatmega328old"
+    if [[ "$USE_NEW_BOOTLOADER" == true ]]; then
+        ENV_NAME="nanoatmega328new"
     fi
     echo "==> Uploading via PlatformIO ($ENV_NAME)..."
     "$PIO_BIN" run -e "$ENV_NAME" -t upload
@@ -41,9 +41,9 @@ elif command -v arduino-cli >/dev/null 2>&1; then
         echo "Tip: Set NANO_PORT=/dev/cu.your_port and re-run ./flash.sh" >&2
         exit 1
     fi
-    FQBN="arduino:avr:nano:cpu=atmega328"
-    if [[ "$USE_OLD_BOOTLOADER" == true ]]; then
-        FQBN="arduino:avr:nano:cpu=atmega328old"
+    FQBN="arduino:avr:nano:cpu=atmega328old"
+    if [[ "$USE_NEW_BOOTLOADER" == true ]]; then
+        FQBN="arduino:avr:nano:cpu=atmega328"
     fi
     echo "==> Uploading via arduino-cli ($FQBN) to $PORT..."
     arduino-cli upload -p "$PORT" --fqbn "$FQBN" --input-dir build

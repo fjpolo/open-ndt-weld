@@ -18,13 +18,13 @@ echo "==> Building Tier 1 MFL Gradiometer firmware for Arduino Nano V3 (ATmega32
 
 if PIO_BIN="$(find_pio)"; then
     echo "    Using PlatformIO: $PIO_BIN"
-    "$PIO_BIN" run -e nanoatmega328new
-    echo "==> Build complete: .pio/build/nanoatmega328new/firmware.hex"
+    "$PIO_BIN" run -e nanoatmega328old
+    echo "==> Build complete: .pio/build/nanoatmega328old/firmware.hex"
 elif command -v arduino-cli >/dev/null 2>&1; then
-    echo "    Using arduino-cli (FQBN: arduino:avr:nano:cpu=atmega328)"
+    echo "    Using arduino-cli (FQBN: arduino:avr:nano:cpu=atmega328old)"
     mkdir -p build
     arduino-cli compile \
-        --fqbn arduino:avr:nano:cpu=atmega328 \
+        --fqbn arduino:avr:nano:cpu=atmega328old \
         --output-dir build \
         mfl_inspector/mfl_inspector.ino
     echo "==> Build complete: build/mfl_inspector.ino.hex"

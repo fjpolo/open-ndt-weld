@@ -46,7 +46,7 @@
 - **MCU & USB:** `ATmega328P` (5V / 16 MHz) with `CH340E` USB-C serial bridge.
 - **Pin Mapping:** `A0` (Sensor 1), `A1` (Sensor 2), `A4` (`SDA`), `A5` (`SCL`), `D2` (Calibration button), `D8` (SFM-20B Buzzer `+`), `5V` (Sensor & OLED `VCC`), `GND` (Common Ground).
 - **10-Bit ADC Scaling:** The ATmega328P ADC is 10-bit (`0–1023`) at $5\text{ V}$, so `threshold` is set to `10` in [tier1-mfl-nano/src/main.cpp](../tier1-mfl-nano/src/main.cpp) (equivalent to `40` on the 12-bit $3.3\text{ V}$ RP2040-Zero).
-- **Bootloader Note:** If `./flash.sh` fails to sync, run `./flash.sh --old-bootloader` for clones using the 57600-baud bootloader.
+- **Bootloader Note:** `flash.sh` defaults to the 57600-baud old bootloader (`nanoatmega328old`) used by the Supermini CH340E board. Pass `./flash.sh --new-bootloader` if using a board with the 115200-baud OptiBoot bootloader.
 
 ### 1.2 4-Zone Calibration Standard (Reference Specimen)
 Fabricate a $28\text{ cm}$ test weld plate divided into four $7\text{ cm}$ zones to calibrate and verify detection thresholds (`threshold`):
