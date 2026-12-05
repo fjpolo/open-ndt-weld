@@ -5,17 +5,18 @@
 ![MFL Dual-Sensor Gradiometer Probe Assembly](images/mfl_probe_exact_build.png)
 *High-precision vector version: [mfl_probe_build_vector.svg](images/mfl_probe_build_vector.svg)*
 
-### 1.1 Magnetic ◊Bridge & Gradiometer Geometry
+### 1.1 Magnetic Bridge & Gradiometer Geometry
 - **Backing Yoke:** Mild steel bar ($55 \times 12 \times 3\text{ mm}$).
 - **Excitation Magnets:** 2 to 4 NdFeB N35/N52 magnets ($20 \times 10 \times 5\text{ mm}$) attached to opposite ends of the steel yoke with **opposite polarity** facing downward (can be stacked $2\times$ per pole for deeper magnetic flux penetration):
   - Left pole: **North (N)** facing the weld surface.
   - Right pole: **South (S)** facing the weld surface.
+  - **Mounting Warning:** Never weld or heat NdFeB magnets (N35 permanently demagnetizes above $80\text{ °C}$). Secure them with 2-part epoxy, cyanoacrylate, or the 3D-printed non-magnetic housing.
 - **Inter-Magnet Gap:** $15\text{ mm}$ between the inner edges of the two magnet poles.
 - **Dual Hall Sensor Placement (Gradiometer):**
-  - Mount two **SS49E** linear Hall sensors (`Sensor 1 -> GP26`, `Sensor 2 -> GP27`) in the central gap between the magnets.
+  - Mount two **SS49E** linear Hall sensors (`Sensor 1 -> GP26 / A0`, `Sensor 2 -> GP27 / A1`) in the central gap between the magnets.
   - **Axial Layout:** $4\text{–}6\text{ mm}$ apart along the scan line (or **Vertical Layout** stacked $4\text{ mm}$ apart).
-  - **Orientation:** Both SS49E sensors must face the exact same direction (flat face forward) so common-mode magnetic fields produce identical polarity voltages.
-  - **Lift-Off Clearance:** Recess the sensors $2.5\text{–}3.0\text{ mm}$ above the weld crown and protect the base with Kapton or Teflon (PTFE) tape to attenuate micro-surface roughness and mechanical friction.
+  - **Orientation:** Both SS49E sensors must face the exact same direction (flat face forward/down) so common-mode magnetic fields produce identical polarity voltages.
+  - **Lift-Off Clearance:** Recess the sensors $2.5\text{–}3.0\text{ mm}$ above the weld crown and protect the magnet base with thin ($0.1\text{–}0.5\text{ mm}$) Kapton or Teflon (PTFE) tape to attenuate micro-surface roughness and mechanical friction without blocking flux.
   - **3D-Printable Housing:** Print [mfl_gradiometer_housing.scad](../hardware/mfl_gradiometer_housing.scad) in **PLA, PETG, or ABS** (non-magnetic, 0.2 mm layer height, 25%+ infill). It holds the $55 \times 12 \times 3\text{ mm}$ yoke, both $20 \times 10 \times 5\text{ mm}$ magnets at a $15\text{ mm}$ gap, and both S49E sensors flat-face down at $5.0\text{ mm}$ spacing and $2.7\text{ mm}$ lift-off.
 
 ### 1.1.1 Wiring Schematic & Notes for Your Purchased Components
@@ -44,9 +45,14 @@
 *High-precision vector version: [nano_supermini_wiring_schematic_vector.svg](images/nano_supermini_wiring_schematic_vector.svg)*
 
 - **MCU & USB:** `ATmega328P` (5V / 16 MHz) with `CH340E` USB-C serial bridge.
-- **Pin Mapping (24-Pin U-Layout):** `A0` (Sensor 1), `A1` (Sensor 2), `A4` (`SDA`), `A5` (`SCL`), `D3` (Calibration button; `D2` is wired to the 3 internal RGB LEDs), `D8` (SFM-20B Buzzer `+`), `5V` (Sensor & OLED `VCC`), `GND` (Common Ground).
+- **Pin Mapping (24-Pin U-Layout, USB-C at Top):**
+  - **Left 9 (Top $\rightarrow$ Bottom):** **`D3`** (Calibration button; `D2` is wired to the 3 internal RGB LEDs), `D4`, `D5`, `D6`, `D7`, **`D8`** (SFM-20B Buzzer `+`), `D9`, `D10`, **`5V`**
+  - **Bottom 6 (Left $\rightarrow$ Right):** `D11`, `D12`, **`GND`**, `D13`, `RX`, `TX`
+  - **Right 9 (Top $\rightarrow$ Bottom):** `RST`, **`A5`** (OLED `SCL`), **`A4`** (OLED `SDA`), `A3`, `A2`, **`A1`** (Sensor 2), **`A0`** (Sensor 1), `VIN`, **`GND`**
 - **10-Bit ADC Scaling:** The ATmega328P ADC is 10-bit (`0–1023`) at $5\text{ V}$, so `threshold` is set to `10` in [tier1-mfl-nano/src/main.cpp](../tier1-mfl-nano/src/main.cpp) (equivalent to `40` on the 12-bit $3.3\text{ V}$ RP2040-Zero).
-- **Bootloader Note:** `flash.sh` defaults to the 57600-baud old bootloader (`nanoatmega328old`) used by the Supermini CH340E board. Pass `./flash.sh --new-bootloader` if using a board with the 115200-baud OptiBoot bootloader.
+- **USB-C & Bootloader Notes:**
+  - Connect using a **USB-A to USB-C data cable** (or via a USB hub) if a direct USB-C-to-USB-C laptop port does not power or enumerate the board (many clones omit USB-C CC pull-down resistors).
+  - `flash.sh` defaults to the 57600-baud old bootloader (`nanoatmega328old`) used by the Supermini CH340E board. Pass `./flash.sh --new-bootloader` if using a board with the 115200-baud OptiBoot bootloader.
 
 ### 1.2 4-Zone Calibration Standard (Reference Specimen)
 Fabricate a $28\text{ cm}$ test weld plate divided into four $7\text{ cm}$ zones to calibrate and verify detection thresholds (`threshold`):
@@ -61,7 +67,7 @@ Fabricate a $28\text{ cm}$ test weld plate divided into four $7\text{ cm}$ zones
 +-----------------+-----------------+-----------------+-----------------+
 ```
 
-1. **Zone 1 (0–7 cm) — Sound Reference Weld:** High-quality, homogeneous bead. Place the probe here and press **Calibration (`GP2`)** to zero `differentialOffset`.
+1. **Zone 1 (0–7 cm) — Sound Reference Weld:** High-quality, homogeneous bead. Place the probe here and press **Calibration (`GP2` on RP2040-Zero / `D3` on Supermini Nano328P, or `RESET`/`RST`)** to zero `differentialOffset`.
 2. **Zone 2 (7–14 cm) — Lack of Fusion / Root Defect:** Welded with reduced heat input and a wire spacer in the root gap, then capped over.
 3. **Zone 3 (14–21 cm) — Slag Inclusion:** SMAW E6013 pass laid over unchipped slag to encapsulate non-magnetic silicates at $1\text{–}3\text{ mm}$ depth.
 4. **Zone 4 (21–28 cm) — Surface/Sub-surface Crack:** Copper-induced hot crack or a fine $0.8\text{ mm}$ mechanical saw cut capped over.
