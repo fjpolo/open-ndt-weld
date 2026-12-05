@@ -17,13 +17,22 @@ Grietas/
 │   └── images/                            # Exact wiring schematics & MFL probe diagrams
 ├── hardware/
 │   └── mfl_gradiometer_housing.scad       # Parametric 3D-printable probe housing (OpenSCAD)
-├── tier1-mfl-rp2040/                      # Subsystem 1: RP2040-Zero Differential MFL Gradiometer
+├── tier1-mfl-rp2040/                      # Subsystem 1 (Option A): RP2040-Zero MFL Gradiometer
 │   ├── build.sh                           # Build firmware (PlatformIO or arduino-cli)
 │   ├── flash.sh                           # Flash RP2040-Zero (BOOTSEL UF2 or USB Serial)
 │   ├── monitor.sh                         # Open 115200 baud USB Serial telemetry monitor
 │   ├── platformio.ini                     # PlatformIO build configuration (arduino-pico)
 │   ├── src/
 │   │   └── main.cpp                       # Differential Gradiometer C++ firmware (PlatformIO)
+│   └── mfl_inspector/
+│       └── mfl_inspector.ino              # Arduino IDE compatible sketch
+├── tier1-mfl-nano/                        # Subsystem 1 (Option B): Arduino Nano V3 Supermini
+│   ├── build.sh                           # Build firmware (PlatformIO or arduino-cli)
+│   ├── flash.sh                           # Flash Nano V3 over CH340E USB-C (--old-bootloader supported)
+│   ├── monitor.sh                         # Open 115200 baud USB Serial telemetry monitor
+│   ├── platformio.ini                     # PlatformIO AVR config (nanoatmega328new / old)
+│   ├── src/
+│   │   └── main.cpp                       # 10-bit AVR MFL Gradiometer firmware (PlatformIO)
 │   └── mfl_inspector/
 │       └── mfl_inspector.ino              # Arduino IDE compatible sketch
 └── tier2-et-tangnano9k/                   # Subsystem 2: Tang Nano 9K FPGA Eddy Current DSP
@@ -45,7 +54,8 @@ Grietas/
 
 | Component | Purchased Part / Model | Qty | Actual Cost | Function & Order Link |
 | :--- | :--- | :---: | :---: | :--- |
-| **Microcontroller** | **RP2040-Zero** (Raspberry Pi PICO Dual-Core M0+) | 1 | ~€2.59 | 32-bit ARM Cortex-M0+, 12-bit ADC, USB-C, On-board NeoPixel (`GP16`) — [AliExpress `1005009048313892`](https://de.aliexpress.com/item/1005009048313892.html) |
+| **Microcontroller (Option A)** | **RP2040-Zero** (Raspberry Pi PICO Dual-Core M0+) | 1 | ~€2.59 | 32-bit ARM Cortex-M0+, 12-bit ADC, USB-C, On-board NeoPixel (`GP16`) — [AliExpress `1005009048313892`](https://de.aliexpress.com/item/1005009048313892.html) |
+| **Microcontroller (Option B)** | **Arduino Nano V3 Supermini** (ATmega328P + CH340E) | 1 | ~€4.49 | 8-bit AVR (5V / 16 MHz), 10-bit ADC, USB-C (`CH340E`), On-board LED (`D13`) — [AliExpress `1005009115941812`](https://de.aliexpress.com/item/1005009115941812.html) |
 | **Sensors** | **S49E (SS49E)** Linear Hall Sensors (10-pack) | 2 (of 10) | ~€2.15 (€0.22/pc) | Dual-sensor differential gradiometer layout (lift-off / noise cancellation) — [AliExpress `1005006061649001`](https://de.aliexpress.com/item/1005006061649001.html) |
 | **Excitation Magnets** | **NdFeB N35 Block Magnets** ($20 \times 10 \times 5\text{ mm}$) | 2 to 4 | ~€2.89 (2pcs) | Injects magnetic flux into the workpiece (can be stacked 2x per pole) — [AliExpress `1005013216759299`](https://de.aliexpress.com/item/1005013216759299.html) |
 | **Magnetic Yoke** | Mild Steel / Iron Plate ($55 \times 12 \times 3\text{ mm}$) | 1 | Scrap | Backing plate to close the magnetic flux circuit ("U" shape) |
@@ -93,6 +103,24 @@ RP2040-Zero Pinout Configuration:
 ├── GP5        <--- OLED I2C SCL
 ├── GP16       <--- On-board WS2812 NeoPixel RGB LED
 ├── 3V3        <--- VCC Power (SS49E VCC, OLED VCC)
+└── GND        <--- Common Ground (SS49E GND, Pushbutton, Buzzer, OLED)
+```
+
+### 2.3 Pin Mapping & Wiring Schematic (Arduino Nano V3 ATmega328P Supermini)
+
+![Arduino Nano V3 Supermini Wiring Schematic](docs/images/nano_supermini_wiring_schematic.png)
+*Vector Reference: [nano_supermini_wiring_schematic_vector.svg](docs/images/nano_supermini_wiring_schematic_vector.svg)*
+
+```text
+Arduino Nano V3 Supermini (ATmega328P + CH340E USB-C) Pinout:
+├── A0         <--- SS49E Sensor 1 Signal Output (Pin 3 OUT)
+├── A1         <--- SS49E Sensor 2 Signal Output (Pin 3 OUT)
+├── D2         <--- Calibration Pushbutton (Active LOW, internal pull-up)
+├── D8         <--- SFM-20B Active Buzzer Positive (+)
+├── A4         <--- OLED I2C SDA (Hardware I2C)
+├── A5         <--- OLED I2C SCL (Hardware I2C)
+├── D13        <--- On-board Status LED (LED_BUILTIN)
+├── 5V         <--- VCC Power (SS49E VCC, OLED VCC)
 └── GND        <--- Common Ground (SS49E GND, Pushbutton, Buzzer, OLED)
 ```
 

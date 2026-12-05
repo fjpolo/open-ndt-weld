@@ -2,6 +2,7 @@
 .pio/
 .vscode/
 tier1-mfl-rp2040/build/
+tier1-mfl-nano/build/
 
 # Tang Nano 9K FPGA Build Artifacts
 tier2-et-tangnano9k/build/

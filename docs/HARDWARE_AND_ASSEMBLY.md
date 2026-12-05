@@ -38,6 +38,16 @@
 - **20×10×5 mm N35 NdFeB Block Magnets ([`1005013216759299`](https://de.aliexpress.com/item/1005013216759299.html)):**
   - Magnetized through the $5\text{ mm}$ thickness. Use a spare S49E sensor or compass before gluing to verify that one magnet has its **North** pole facing the workpiece and the other has its **South** pole facing the workpiece.
 
+### 1.1.2 Alternative MCU: Arduino Nano V3 ATmega328P Supermini ([`1005009115941812`](https://de.aliexpress.com/item/1005009115941812.html))
+
+![Arduino Nano V3 Supermini Wiring Schematic](images/nano_supermini_wiring_schematic.png)
+*High-precision vector version: [nano_supermini_wiring_schematic_vector.svg](images/nano_supermini_wiring_schematic_vector.svg)*
+
+- **MCU & USB:** `ATmega328P` (5V / 16 MHz) with `CH340E` USB-C serial bridge.
+- **Pin Mapping:** `A0` (Sensor 1), `A1` (Sensor 2), `A4` (`SDA`), `A5` (`SCL`), `D2` (Calibration button), `D8` (SFM-20B Buzzer `+`), `5V` (Sensor & OLED `VCC`), `GND` (Common Ground).
+- **10-Bit ADC Scaling:** The ATmega328P ADC is 10-bit (`0–1023`) at $5\text{ V}$, so `threshold` is set to `10` in [tier1-mfl-nano/src/main.cpp](../tier1-mfl-nano/src/main.cpp) (equivalent to `40` on the 12-bit $3.3\text{ V}$ RP2040-Zero).
+- **Bootloader Note:** If `./flash.sh` fails to sync, run `./flash.sh --old-bootloader` for clones using the 57600-baud bootloader.
+
 ### 1.2 4-Zone Calibration Standard (Reference Specimen)
 Fabricate a $28\text{ cm}$ test weld plate divided into four $7\text{ cm}$ zones to calibrate and verify detection thresholds (`threshold`):
 
