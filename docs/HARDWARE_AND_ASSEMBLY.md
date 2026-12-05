@@ -5,7 +5,7 @@
 ![MFL Dual-Sensor Gradiometer Probe Assembly](images/mfl_probe_exact_build.png)
 *High-precision vector version: [mfl_probe_build_vector.svg](images/mfl_probe_build_vector.svg)*
 
-### 1.1 Magnetic Bridge & Gradiometer Geometry
+### 1.1 Magnetic ◊Bridge & Gradiometer Geometry
 - **Backing Yoke:** Mild steel bar ($55 \times 12 \times 3\text{ mm}$).
 - **Excitation Magnets:** 2 to 4 NdFeB N35/N52 magnets ($20 \times 10 \times 5\text{ mm}$) attached to opposite ends of the steel yoke with **opposite polarity** facing downward (can be stacked $2\times$ per pole for deeper magnetic flux penetration):
   - Left pole: **North (N)** facing the weld surface.

@@ -56,3 +56,4 @@ else
     echo "Error: Neither PlatformIO ('pio') nor 'arduino-cli' was found." >&2
     exit 1
 fi
+

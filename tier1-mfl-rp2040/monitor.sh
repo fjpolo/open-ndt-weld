@@ -18,3 +18,4 @@ fi
 
 echo "==> Monitoring $PORT at 115200 baud (Ctrl-A then K to exit screen)..."
 exec screen "$PORT" 115200
+

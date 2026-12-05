@@ -34,3 +34,4 @@ else
     echo "Or install Arduino CLI with:       brew install arduino-cli" >&2
     exit 1
 fi
+
