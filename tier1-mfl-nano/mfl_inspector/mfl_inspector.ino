@@ -28,19 +28,37 @@ void setup() {
   pinMode(pinBuzzer, OUTPUT);
   pinMode(pinStatusLED, OUTPUT);
 
+  // Check idle I2C pull-ups before Wire.begin() (OLED should pull both A4 & A5 HIGH)
+  pinMode(A4, INPUT);
+  pinMode(A5, INPUT);
+  Serial.print(F("I2C idle state -> SDA(A4):"));
+  Serial.print(digitalRead(A4));
+  Serial.print(F(" SCL(A5):"));
+  Serial.println(digitalRead(A5));
+
   Wire.begin(); // Uses A4 (SDA) and A5 (SCL) on ATmega328P
   Wire.setWireTimeout(3000, true); // Prevent I2C hang if SDA/SCL is disconnected
 
-  // Auto-detect SSD1306 I2C address (0x3C or 0x3D)
+  // Full I2C bus scan (0x01..0x7E)
   uint8_t oledAddr = 0x3C;
-  Wire.beginTransmission(0x3C);
-  if (Wire.endTransmission() != 0) {
-    Wire.beginTransmission(0x3D);
-    if (Wire.endTransmission() == 0) {
-      oledAddr = 0x3D;
-    } else {
-      Serial.println(F("ERROR: No OLED found at 0x3C or 0x3D! Check A4(SDA), A5(SCL), VCC, GND."));
+  bool foundAny = false;
+  for (uint8_t addr = 1; addr < 127; addr++) {
+    Wire.beginTransmission(addr);
+    uint8_t err = Wire.endTransmission();
+    if (err == 0) {
+      Serial.print(F("Found I2C device at 0x"));
+      Serial.println(addr, HEX);
+      if (addr == 0x3C || addr == 0x3D || !foundAny) {
+        oledAddr = addr;
+      }
+      foundAny = true;
+    } else if (err == 5 && addr == 1) {
+      Serial.println(F("I2C bus timeout (SDA or SCL stuck LOW / missing pull-up)!"));
+      break;
     }
+  }
+  if (!foundAny) {
+    Serial.println(F("ERROR: No OLED found at 0x3C or 0x3D! Check A4(SDA), A5(SCL), VCC, GND."));
   }
   Serial.print(F("OLED I2C addr: 0x"));
   Serial.println(oledAddr, HEX);
