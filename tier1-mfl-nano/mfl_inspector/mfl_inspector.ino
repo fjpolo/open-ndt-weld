@@ -18,6 +18,7 @@ const int pinStatusLED = LED_BUILTIN; // D13 -> On-board Status LED
 
 float differentialOffset = 0.0;
 const int threshold = 10;             // 10-bit ADC (0-1023) differential gradient threshold
+const bool muteBuzzer = true;         // Set to false to enable audible buzzer alerts
 
 void calibrate();
 
@@ -86,7 +87,7 @@ void loop() {
   Serial.println(defectDetected ? 1 : 0);
 
   // Output Alerts
-  digitalWrite(pinBuzzer, defectDetected ? HIGH : LOW);
+  digitalWrite(pinBuzzer, (!muteBuzzer && defectDetected) ? HIGH : LOW);
   digitalWrite(pinStatusLED, defectDetected ? HIGH : LOW);
 
   // Graphical OLED Display
@@ -130,9 +131,11 @@ void calibrate() {
   }
   differentialOffset = diffSum / 80.0;
 
-  digitalWrite(pinBuzzer, HIGH);
-  delay(80);
-  digitalWrite(pinBuzzer, LOW);
+  if (!muteBuzzer) {
+    digitalWrite(pinBuzzer, HIGH);
+    delay(80);
+    digitalWrite(pinBuzzer, LOW);
+  }
   digitalWrite(pinStatusLED, LOW);
 }
 
